@@ -66,10 +66,34 @@
   gap: 0 0.75rem;
 }
 
-.calc-results {
+.calc-results,
+#your-comparison {
   scroll-margin-top: 8rem;
 }
 
+.calc-example {
+  max-width: 50rem;
+  margin-top: 1.25rem;
+}
+
+.calc-example h2 {
+  margin-bottom: 0.35rem;
+}
+
+.calc-example td {
+  white-space: nowrap;
+}
+
+.calc-example tbody tr:last-child td:last-child {
+  background: #fff1a7;
+}
+
+.calc-example .button {
+  white-space: normal;
+  text-align: center;
+}
+
+.calc-example table,
 .calc-results table {
   width: 100%;
   border-collapse: collapse;
@@ -77,17 +101,21 @@
   font-variant-numeric: tabular-nums;
 }
 
+.calc-example th,
 .calc-results th,
+.calc-example td,
 .calc-results td {
   padding: 0.55rem 0.25rem;
   text-align: right;
   border-bottom: 1px solid var(--line);
 }
 
+.calc-example th:first-child,
 .calc-results th:first-child {
   text-align: left;
 }
 
+.calc-example tbody tr:last-child,
 .calc-results tbody tr:last-child {
   background: var(--paper);
   font-weight: 700;
