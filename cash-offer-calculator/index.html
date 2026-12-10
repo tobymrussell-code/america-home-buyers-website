@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cash Offer vs. Listing Calculator | America Home Buyers</title>
+  <meta name="description" content="Compare what you could take home from a cash sale or a traditional listing. Start with your Zestimate or another home value estimate and adjust your selling costs.">
+  <link rel="canonical" href="https://americahomebuyersnc.com/cash-offer-calculator/">
+  <link rel="stylesheet" href="/styles.css?v=20261123-as-is-photo">
+  <link rel="stylesheet" href="./calculator.css">
+  <script src="./calculator.mjs" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/" aria-label="America Home Buyers home">
+        <span class="logo-tile"><img src="/assets/logo/america-home-buyers-logo.png" width="900" height="516" alt="America Home Buyers"></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/how-it-works.html">How It Works</a>
+        <a href="/projects.html">Our Work</a>
+        <a href="/areas.html">Areas</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/seller-guides.html">Seller Guides</a>
+        <a href="/about.html">About</a>
+        <a class="phone-link" href="tel:+13367012230">(336) 701-2230</a>
+      </nav>
+      <details class="mobile-site-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation">
+          <a href="/how-it-works.html">How It Works</a>
+          <a href="/projects.html">Our Work</a>
+          <a href="/areas.html">Areas Served</a>
+          <a href="/seller-guides.html">Seller Guides</a>
+          <a href="/#offer-form">Request an Offer</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main" class="seller-calculator">
+    <section class="section calc-intro">
+      <p class="eyebrow">America Home Buyers · NC Triad</p>
+      <h1>Cash Offer vs. Listing Calculator</h1>
+      <p>See what you could walk away with after selling costs and mortgage payoff.</p>
+
+      <div class="card calc-panel calc-example">
+        <h2>Example: $9,000 more with an as-is sale</h2>
+        <p>This example assumes a house that would need $50,000 in repairs and prep to sell for $250,000 on the market.</p>
+        <table>
+          <caption class="calc-sr-only">Example proceeds from listing after repairs or selling as-is</caption>
+          <thead>
+            <tr><th scope="col">Breakdown</th><th scope="col">List after repairs</th><th scope="col">Sell as-is to America Home Buyers</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Sale price</th><td>$250,000</td><td>$187,500</td></tr>
+            <tr><th scope="row">Repairs and prep</th><td>−$50,000</td><td>$0</td></tr>
+            <tr><th scope="row">Agent commissions</th><td>−$12,500</td><td>$0</td></tr>
+            <tr><th scope="row">Closing and holding costs</th><td>−$9,000</td><td>$0</td></tr>
+            <tr><th scope="row">Mortgage payoff</th><td>−$100,000</td><td>−$100,000</td></tr>
+            <tr><th scope="row">You walk away with</th><td>$78,500</td><td>$87,500</td></tr>
+          </tbody>
+        </table>
+        <p class="calc-note">Illustrative figures. The example assumes the buyer covers closing costs on the as-is sale and the seller has no additional holding costs. Your proceeds depend on your property and contract terms.</p>
+        <a class="button yellow" href="#your-comparison">See What a Side-by-Side Offer Might Look Like</a>
+      </div>
+    </section>
+
+    <section id="your-comparison" class="section calc-layout" aria-label="Compare estimated proceeds">
+      <div class="card calc-panel">
+        <h2>Your numbers</h2>
+        <form id="seller-estimate">
+          <label for="value">Estimated listing sale price ($)</label>
+          <input id="value" type="number" inputmode="numeric" min="1" max="1000000000" step="1" placeholder="250000" required aria-describedby="value-help">
+          <small id="value-help">Enter your <a href="https://www.zillow.com/">Zestimate</a> as a starting point. Adjust for condition or use a likely sale price from local comparable sales.</small>
+
+          <label for="payoff">Estimated mortgage payoff ($)</label>
+          <input id="payoff" type="number" inputmode="numeric" min="0" max="1000000000" step="1" placeholder="0" aria-describedby="payoff-help">
+          <small id="payoff-help">Leave blank to compare proceeds before mortgage payoff.</small>
+
+          <details open>
+            <summary>Adjust listing costs</summary>
+            <div class="calc-fields">
+              <div>
+                <label for="repairs">Repairs and prep ($)</label>
+                <input id="repairs" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0">
+              </div>
+              <div>
+                <label for="commission">Total agent commissions (%)</label>
+                <input id="commission" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="5">
+              </div>
+              <div>
+                <label for="listingClosing">Other seller closing costs ($)</label>
+                <input id="listingClosing" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0">
+              </div>
+              <div>
+                <label for="holding">Holding costs until sale ($)</label>
+                <input id="holding" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0">
+              </div>
+            </div>
+            <small>5% is an editable example. Commissions are negotiable. Include any estimated seller concessions in other closing costs.</small>
+          </details>
+
+          <details open>
+            <summary>Adjust your cash sale scenario</summary>
+            <label for="cashPercent">Cash sale price (% of estimated listing price)</label>
+            <input id="cashPercent" type="number" inputmode="decimal" min="1" max="200" step="0.01" value="75" required aria-describedby="cash-help">
+            <small id="cash-help">75% is a sample assumption for comparison. A property review is needed for an America Home Buyers offer.</small>
+            <label for="cashClosing">Costs you would pay on the cash sale ($)</label>
+            <input id="cashClosing" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0">
+            <small>Include any closing or holding costs you expect to pay.</small>
+          </details>
+          <button class="button yellow" type="submit">Compare My Take-Home</button>
+          <noscript><p>Enable JavaScript to use the calculator.</p></noscript>
+        </form>
+      </div>
+
+      <section id="comparison" class="card calc-panel calc-results" aria-labelledby="results-title" tabindex="-1">
+        <h2 id="results-title">Estimated take-home</h2>
+        <p id="estimate-status" role="status">Enter an estimated listing sale price to see both scenarios.</p>
+        <div id="estimate-results" hidden>
+          <table>
+            <caption class="calc-sr-only">Estimated proceeds for a traditional listing and a direct cash sale</caption>
+            <thead><tr><th scope="col">Breakdown</th><th scope="col">Listing</th><th scope="col">Cash sale</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="calc-note">For planning only. Estimates can change after a property review, an updated payoff, and confirmation of closing costs. Calculator entries stay in your browser.</p>
+        </div>
+        <div class="calc-next">
+          <p>Want a number based on your house and its condition?</p>
+          <a class="button yellow" href="/#offer-form">Request My As-Is Offer</a>
+        </div>
+      </section>
+    </section>
+
+    <section class="section calc-explainer" aria-labelledby="estimate-help">
+      <h2 id="estimate-help">How to compare a cash offer with listing</h2>
+      <h3>Can I start with my Zestimate?</h3>
+      <p>Yes. A Zestimate is Zillow’s estimate of market value. Adjust the listing price if the home’s condition or recent comparable sales suggest a different number. If you use a price that assumes you’ll complete repairs, enter what those repairs would cost you.</p>
+      <h3>How do I calculate what I’ll take home?</h3>
+      <p>Start with the expected sale price and subtract your selling costs and mortgage payoff. For a listing, include repairs you plan to make, agent commissions, closing costs, and what it costs to hold the house until it sells. For a direct as-is sale, include any costs you’d still pay under the agreement.</p>
+      <h3>How does America Home Buyers price an offer?</h3>
+      <p>We review local sales, property condition, repairs, cleanout, and the costs of holding and reselling the home. <a href="/how-we-calculate-offer.html">See how we calculate a real as-is offer</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><nav aria-label="Seller resources" class="fine-print"><a href="/seller-guides.html">Seller Guides</a> · <a href="/privacy.html">Privacy</a> · <a href="tel:+13367012230">Call (336) 701-2230</a></nav></footer>
+</body>
+</html>
