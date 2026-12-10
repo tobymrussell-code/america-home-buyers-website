@@ -1,9 +1,10 @@
-export function compareProceeds({ value, payoff, repairs, commission, listingClosing, holding, cashPercent, cashClosing }) {
+export function compareProceeds({ value, payoff, repairs, commission, listingClosing, holding, buyerConcession, asIsClosing }) {
   const agentCosts = Math.round(value * commission / 100);
-  const cashPrice = Math.round(value * cashPercent / 100);
-  const listingNet = value - agentCosts - repairs - listingClosing - holding - payoff;
-  const cashNet = cashPrice - cashClosing - payoff;
-  return { agentCosts, cashPrice, listingNet, cashNet, difference: listingNet - cashNet };
+  const concessionCost = Math.round(value * buyerConcession / 100);
+  const asIsPrice = Math.round(value * 0.75);
+  const listingNet = value - agentCosts - concessionCost - repairs - listingClosing - holding - payoff;
+  const asIsNet = asIsPrice - asIsClosing - payoff;
+  return { agentCosts, concessionCost, asIsPrice, listingNet, asIsNet, difference: listingNet - asIsNet };
 }
 
 if (typeof document !== 'undefined') {
@@ -25,35 +26,36 @@ if (typeof document !== 'undefined') {
     const fields = Array.from(form.querySelectorAll('input'));
     const inputs = Object.fromEntries(fields.map(field => [field.id, Number(field.value)]));
     const includesPayoff = form.querySelector('#payoff').value !== '';
-    const { agentCosts, cashPrice, listingNet, cashNet, difference } = compareProceeds(inputs);
+    const { agentCosts, concessionCost, asIsPrice, listingNet, asIsNet, difference } = compareProceeds(inputs);
     const zero = '—';
     const cost = amount => amount ? dollars.format(-amount) : zero;
     const rows = [
-      ['Sale price', dollars.format(inputs.value), dollars.format(cashPrice)],
-      ['Repairs and prep', cost(inputs.repairs), zero],
-      ['Agent commissions', cost(agentCosts), zero],
+      ['Sale price', dollars.format(inputs.value), dollars.format(asIsPrice)],
+      ['Updates and repairs', cost(inputs.repairs), zero],
+      ['Listing fee', cost(agentCosts), zero],
+      ['Help with the buyer’s costs', cost(concessionCost), zero],
       ['Listing closing costs', cost(inputs.listingClosing), zero],
       ['Bills while you wait', cost(inputs.holding), zero],
-      ['Cash sale costs', zero, cost(inputs.cashClosing)],
+      ['As-is sale costs', zero, cost(inputs.asIsClosing)],
     ];
     if (includesPayoff) rows.push(['Mortgage payoff', cost(inputs.payoff), cost(inputs.payoff)]);
-    rows.push([includesPayoff ? 'After payoff' : 'Before payoff', dollars.format(listingNet), dollars.format(cashNet)]);
+    rows.push([includesPayoff ? 'After payoff' : 'Before payoff', dollars.format(listingNet), dollars.format(asIsNet)]);
 
     breakdown.replaceChildren();
-    for (const [label, listing, cash] of rows) {
+    for (const [label, listing, asIs] of rows) {
       const row = breakdown.insertRow();
       const heading = document.createElement('th');
       heading.scope = 'row';
       heading.textContent = label;
       row.append(heading);
       row.insertCell().textContent = listing;
-      row.insertCell().textContent = cash;
+      row.insertCell().textContent = asIs;
     }
 
     status.textContent = difference === 0
       ? 'Both scenarios have the same estimated proceeds.'
-      : `${difference > 0 ? 'Listing' : 'The cash sale'} shows ${dollars.format(Math.abs(difference))} more in estimated proceeds.`;
-    if (listingNet < 0 || cashNet < 0) {
+      : `${difference > 0 ? 'Listing' : 'The as-is sale'} shows ${dollars.format(Math.abs(difference))} more in estimated proceeds.`;
+    if (listingNet < 0 || asIsNet < 0) {
       status.textContent += ' A negative amount means you may need to bring money to closing.';
     }
     results.hidden = false;
