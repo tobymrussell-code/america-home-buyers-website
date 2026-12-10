@@ -56,11 +56,13 @@
             <tr><th scope="row">Sale price</th><td>$250,000</td><td>$187,500</td></tr>
             <tr><th scope="row">Repairs and prep</th><td>−$50,000</td><td>$0</td></tr>
             <tr><th scope="row">Agent commissions</th><td>−$12,500</td><td>$0</td></tr>
-            <tr><th scope="row">Closing and holding costs</th><td>−$9,000</td><td>$0</td></tr>
+            <tr><th scope="row">Closing costs</th><td>−$4,000</td><td>$0</td></tr>
+            <tr><th scope="row">Bills while you wait (4 months)</th><td>−$5,000</td><td>$0</td></tr>
             <tr><th scope="row">Mortgage payoff</th><td>−$100,000</td><td>−$100,000</td></tr>
             <tr><th scope="row">You walk away with</th><td>$78,500</td><td>$87,500</td></tr>
           </tbody>
         </table>
+        <p><strong>Where did the $5,000 come from?</strong> Four months at $1,250 a month for things like mortgage interest, power, water, gas, internet or cable, taxes, and insurance.</p>
         <p class="calc-note">Illustrative figures. The example assumes the buyer covers closing costs on the as-is sale and the seller has no additional holding costs. Your proceeds depend on your property and contract terms.</p>
         <a class="button yellow" href="#your-comparison">See What a Side-by-Side Offer Might Look Like</a>
       </div>
@@ -70,13 +72,13 @@
       <div class="card calc-panel">
         <h2>Your numbers</h2>
         <form id="seller-estimate">
-          <label for="value">Estimated listing sale price ($)</label>
+          <label for="value">If your house were updated and move-in ready, what would it sell for? ($)</label>
           <input id="value" type="number" inputmode="numeric" min="1" max="1000000000" step="1" placeholder="250000" required aria-describedby="value-help">
-          <small id="value-help">Enter your <a href="https://www.zillow.com/">Zestimate</a> as a starting point. Adjust for condition or use a likely sale price from local comparable sales.</small>
+          <small id="value-help">Look up your address on <a href="https://www.zillow.com/">Zillow</a> or <a href="https://www.realtor.com/">Realtor.com</a> for a rough starting point. If your house needs work, look at what similar updated homes nearby sold for to estimate the price after repairs.</small>
 
-          <label for="payoff">Estimated mortgage payoff ($)</label>
+          <label for="payoff">About how much do you still owe on the mortgage? ($)</label>
           <input id="payoff" type="number" inputmode="numeric" min="0" max="1000000000" step="1" placeholder="0" aria-describedby="payoff-help">
-          <small id="payoff-help">Leave blank to compare proceeds before mortgage payoff.</small>
+          <small id="payoff-help">Leave this blank to see what you’d have before paying off the loan.</small>
 
           <details open>
             <summary>Adjust listing costs</summary>
@@ -94,11 +96,12 @@
                 <input id="listingClosing" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0">
               </div>
               <div>
-                <label for="holding">Holding costs until sale ($)</label>
-                <input id="holding" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0">
+                <label for="holding">Bills you’ll pay while waiting for the house to sell ($)</label>
+                <input id="holding" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" aria-describedby="holding-help">
+                <small id="holding-help">Add your monthly bills and multiply by how many months you expect to wait, including time for repairs. Count mortgage interest, power, water, gas, internet or cable, taxes, and insurance. Leave out the part of your payment that pays down the loan balance, and count taxes and insurance only once.</small>
               </div>
             </div>
-            <small>5% is an editable example. Commissions are negotiable. Include any estimated seller concessions in other closing costs.</small>
+            <small>5% is an editable example. Commissions are negotiable. If you expect to help pay the buyer’s closing costs, include that amount in other closing costs.</small>
           </details>
 
           <details open>
@@ -108,7 +111,7 @@
             <small id="cash-help">75% is a sample assumption for comparison. A property review is needed for an America Home Buyers offer.</small>
             <label for="cashClosing">Costs you would pay on the cash sale ($)</label>
             <input id="cashClosing" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0">
-            <small>Include any closing or holding costs you expect to pay.</small>
+            <small>Include any closing costs or bills you’ll still pay before the cash sale closes.</small>
           </details>
           <button class="button yellow" type="submit">Compare My Take-Home</button>
           <noscript><p>Enable JavaScript to use the calculator.</p></noscript>
@@ -136,9 +139,9 @@
     <section class="section calc-explainer" aria-labelledby="estimate-help">
       <h2 id="estimate-help">How to compare a cash offer with listing</h2>
       <h3>Can I start with my Zestimate?</h3>
-      <p>Yes. A Zestimate is Zillow’s estimate of market value. Adjust the listing price if the home’s condition or recent comparable sales suggest a different number. If you use a price that assumes you’ll complete repairs, enter what those repairs would cost you.</p>
+      <p>Yes. It’s a rough estimate of what your home might sell for today. If it needs work, check what similar updated homes nearby have sold for. Use that price and enter what you’d spend on repairs to get your house ready.</p>
       <h3>How do I calculate what I’ll take home?</h3>
-      <p>Start with the expected sale price and subtract your selling costs and mortgage payoff. For a listing, include repairs you plan to make, agent commissions, closing costs, and what it costs to hold the house until it sells. For a direct as-is sale, include any costs you’d still pay under the agreement.</p>
+      <p>Start with the expected sale price and subtract your selling costs and mortgage payoff. For a listing, include repairs you plan to make, agent commissions, closing costs, and the bills you’ll pay while you wait for the sale to close. For a direct as-is sale, include any costs you’d still pay under the agreement.</p>
       <h3>How does America Home Buyers price an offer?</h3>
       <p>We review local sales, property condition, repairs, cleanout, and the costs of holding and reselling the home. <a href="/how-we-calculate-offer.html">See how we calculate a real as-is offer</a>.</p>
     </section>
