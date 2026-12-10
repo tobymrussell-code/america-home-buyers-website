@@ -1185,6 +1185,60 @@ html { scroll-padding-top: 124px; }
 .eyebrow { color: #806800; }
 .hero .eyebrow, .page-hero .eyebrow, .dark-section .eyebrow { color: var(--yellow); }
 
+/* Compact lead entry for the homepage and the two seller guides. */
+.home-lead-hero .hero-actions,
+.seller-guide-hero .hero-actions {
+  align-items: center;
+  margin-top: 18px;
+}
+
+.hero-contact,
+.hero-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+}
+
+.hero-guide-links { margin-top: 8px; }
+
+.home-lead-hero .hero-contact a,
+.hero-guide-links a,
+.seller-guide-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.hero-guide-links a { color: #fff3a8; }
+.home-lead-hero .lead-panel > p { margin: 8px 0 12px; }
+
+.seller-guide-hero .section { padding-block: 34px; }
+.seller-guide-hero h1 { font-size: clamp(34px, 5vw, 58px); }
+.seller-guide-intro { max-width: 42rem; margin: 12px 0 0; }
+.seller-guide-note { max-width: 42rem; margin: 12px 0 0; font-size: 14px; color: #eee; }
+.seller-guide-note a { color: #fff3a8; }
+
+@media (max-width: 560px) {
+  .home-lead-hero .hero-grid { gap: 14px; padding-top: 18px; }
+  .home-lead-hero .hero-grid h1 { font-size: clamp(30px, 8.3vw, 34px); }
+  .home-lead-hero .hero-grid > div:first-child { display: block; }
+  .home-lead-hero .hero-grid > div:first-child > p:not(.eyebrow) { margin: 10px 0 0; }
+  .home-lead-hero .hero-grid > div:first-child > .hero-actions { gap: 0; margin: 12px 0 0; }
+  .home-lead-hero .hero-actions .hero-contact a[href^="tel:"] { display: inline-flex; }
+  .hero-guide-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; margin-top: 0; }
+  .hero-guide-links a { font-size: 14px; }
+  .home-lead-hero .lead-panel { padding: 12px; }
+  .seller-guide-hero .section { padding-block: 22px 26px; }
+  .seller-guide-hero h1 { font-size: clamp(30px, 8.3vw, 35px); }
+  .seller-guide-hero .hero-actions { display: flex; gap: 2px 14px; margin-top: 12px; }
+  .seller-guide-hero .hero-actions .button { width: auto; min-height: 48px; padding: 9px 12px; }
+  .seller-guide-note { margin-top: 6px; }
+}
+
 .dark-section :is(.step, .card, .quote) { color: var(--ink); }
 .dark-section :is(.step, .card, .quote) :is(p, li) { color: #3d3d3d; }
 

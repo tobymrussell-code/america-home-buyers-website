@@ -29,15 +29,19 @@ function errors(form,values){
 function cookie(name){const value=document.cookie.split('; ').find(c=>c.startsWith(name+'='));return value?value.slice(name.length+1):'';}
 function setup(host,index){
   const prefix='ahb-lead-'+index;
+  const propertyFirst=host.hasAttribute('data-property-first');
+  const submitLabel=propertyFirst?'Request a Property Review':'Get My Offer';
   // Introduced after load, submit is handled by JS, and explicitly opted out of automatic
   // non-HubSpot form collection. The server is the only submission destination.
   const form=document.createElement('form');form.className='ahb-lead-form hs-do-not-collect';form.dataset.hsDoNotCollect='true';
-  form.setAttribute('aria-label','Request an as-is offer');form.noValidate=true;
+  form.setAttribute('aria-label',propertyFirst?'Request a property review':'Request an as-is offer');form.noValidate=true;
   const input=(name,label,type='text',required=false,autocomplete='off')=>`<div class="ahb-field"><label for="${prefix}-${name}">${label}${required?' *':''}</label><input id="${prefix}-${name}" name="${name}" type="${type}" ${required?'required':''} autocomplete="${autocomplete}" aria-describedby="${prefix}-${name}-error"><span class="ahb-field-error" id="${prefix}-${name}-error" data-error="${name}"></span></div>`;
-  form.innerHTML=`${input('phone','Phone number','tel',true,'tel-national')}
-    ${input('street','Property address or parcel / road description','text',true,'off')}
+  const phoneField=input('phone','Phone number','tel',true,'tel-national');
+  form.innerHTML=`${propertyFirst?'':phoneField}
+    ${input('street',propertyFirst?'Property address or parcel description':'Property address or parcel / road description','text',true,'off')}
     <div class="ahb-location-row">${input('city','City or nearest town','text',true,'off')}
     <div class="ahb-field"><label for="${prefix}-state">State *</label><select id="${prefix}-state" name="state" required aria-describedby="${prefix}-state-error"><option value="">Select</option>${STATES.map(s=>`<option value="${s}">${s}</option>`).join('')}</select><span class="ahb-field-error" id="${prefix}-state-error" data-error="state"></span></div></div>
+    ${propertyFirst?phoneField:''}
     <button class="ahb-address-lookup" type="button">Find address (optional)</button>
     <p class="ahb-form-help" data-lookup-status role="status">Rural property or vacant land? Enter a road or parcel description, city and state. Address lookup is optional.</p>
     <div data-address-matches></div>
@@ -46,7 +50,7 @@ function setup(host,index){
     ${input('email','Email (optional)','email',false,'email')}${input('zip','ZIP code (optional)','text',false,'off')}</div></details>
     <div class="ahb-honeypot" aria-hidden="true"><label for="${prefix}-company">Leave this field empty</label><input id="${prefix}-company" name="companyWebsite" type="text" tabindex="-1" autocomplete="off"></div>
     <div data-turnstile></div><p class="ahb-form-status" role="status" aria-live="polite"></p>
-    <button class="button yellow" type="submit">Get My Offer</button>
+    <button class="button yellow" type="submit">${submitLabel}</button>
     <p class="ahb-security-note">No obligation to sell. <a href="/privacy.html">Your privacy</a>.</p>
     <p class="ahb-security-note">Protected by Cloudflare Turnstile. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Privacy</a> · <a href="https://www.cloudflare.com/website-terms/" target="_blank" rel="noopener">Terms</a></p>`;
   host.replaceChildren(form);
@@ -57,7 +61,7 @@ function setup(host,index){
   const status=form.querySelector('.ahb-form-status');
   const submitButton=form.querySelector('[type=submit]');submitButton.disabled=true;submitButton.textContent='Loading security check…';
   loadTurnstile().then(ts=>{
-    widgetId=ts.render(form.querySelector('[data-turnstile]'),{sitekey:SITEKEY,action:'seller_lead',callback:v=>{token=v;if(!busy){status.textContent='';submitButton.disabled=false;submitButton.textContent='Get My Offer';}},'expired-callback':()=>{token='';submitButton.disabled=true;submitButton.textContent='Loading security check…';ts.reset(widgetId);},'error-callback':()=>{token='';status.textContent='The security check could not load. Please reload or call (336) 701-2230.';}});
+    widgetId=ts.render(form.querySelector('[data-turnstile]'),{sitekey:SITEKEY,action:'seller_lead',callback:v=>{token=v;if(!busy){status.textContent='';submitButton.disabled=false;submitButton.textContent=submitLabel;}},'expired-callback':()=>{token='';submitButton.disabled=true;submitButton.textContent='Loading security check…';ts.reset(widgetId);},'error-callback':()=>{token='';status.textContent='The security check could not load. Please reload or call (336) 701-2230.';}});
   }).catch(e=>{status.textContent=e.message;});
   const lookup=form.querySelector('.ahb-address-lookup');
   lookup.addEventListener('click',async()=>{
@@ -85,7 +89,7 @@ function setup(host,index){
       status.textContent='Your property details were received. Thank you!';
       window.dispatchEvent(new CustomEvent('ahb:lead-confirmed',{detail:{submissionId:data.submissionId,email:values.email,phone:result.value.phone}}));
       setTimeout(()=>location.assign('/thank-you.html'),700);
-    }catch(e){status.textContent=e.name==='TimeoutError'?'We could not confirm delivery. Please call (336) 701-2230 before sending again.':e.message;busy=false;submit.disabled=false;submit.textContent='Get My Offer';}
+    }catch(e){status.textContent=e.name==='TimeoutError'?'We could not confirm delivery. Please call (336) 701-2230 before sending again.':e.message;busy=false;submit.disabled=false;submit.textContent=submitLabel;}
     finally{token='';if(widgetId!==undefined&&window.turnstile)window.turnstile.reset(widgetId);}
   });
 }
