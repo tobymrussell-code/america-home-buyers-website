@@ -21,6 +21,11 @@ if (typeof document !== 'undefined') {
     status.textContent = 'Your inputs changed. Select Compare My Take-Home to update.';
   });
 
+  form.addEventListener('invalid', event => {
+    const group = event.target.closest('details');
+    if (group) group.open = true;
+  }, true);
+
   form.addEventListener('submit', event => {
     event.preventDefault();
     const fields = Array.from(form.querySelectorAll('input'));
@@ -58,6 +63,11 @@ if (typeof document !== 'undefined') {
     if (listingNet < 0 || asIsNet < 0) {
       status.textContent += ' A negative amount means you may need to bring money to closing.';
     }
+    document.querySelector('#listing-total').textContent = dollars.format(listingNet);
+    document.querySelector('#as-is-total').textContent = dollars.format(asIsNet);
+    document.querySelector('#payoff-context').textContent = includesPayoff
+      ? 'After paying off your mortgage.'
+      : 'Before paying off your mortgage.';
     results.hidden = false;
     comparison.focus();
   });
