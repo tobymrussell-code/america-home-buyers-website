@@ -245,3 +245,24 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.calc-next .button {
+  white-space: normal;
+  text-align: center;
+}
+
+.calc-next h3 {
+  margin-top: 0.9rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.calc-next ul {
+  margin: 0.35rem 0 0;
+  padding-inline-start: 1.2rem;
+  font-size: 0.925rem;
+}
+
+.calc-next li + li {
+  margin-top: 0.2rem;
+}
