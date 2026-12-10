@@ -33,7 +33,7 @@ if (typeof document !== 'undefined') {
       ['Repairs and prep', cost(inputs.repairs), zero],
       ['Agent commissions', cost(agentCosts), zero],
       ['Listing closing costs', cost(inputs.listingClosing), zero],
-      ['Listing holding costs', cost(inputs.holding), zero],
+      ['Bills while you wait', cost(inputs.holding), zero],
       ['Cash sale costs', zero, cost(inputs.cashClosing)],
     ];
     if (includesPayoff) rows.push(['Mortgage payoff', cost(inputs.payoff), cost(inputs.payoff)]);
