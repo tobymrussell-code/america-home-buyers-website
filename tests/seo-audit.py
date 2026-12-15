@@ -14,6 +14,7 @@ for p in Path('dist').rglob('*.html'):
  if p.name in ['404.html','thank-you.html']:continue
  if s.find('meta',attrs={'name':'robots','content':'noindex,nofollow'}):continue
  can=s.find('link',rel='canonical');assert can,p;url=can['href'];urls.add(url)
+ assert any(urlsplit(urljoin(url,t['src'])).path=='/script.js' for t in s.select('script[src]')),(p,'shared analytics script missing')
  assert url.startswith(base),p
  title=s.title.get_text();desc=s.find('meta',attrs={'name':'description'})['content'];assert title not in titles,(p,'title');assert desc not in descs,(p,'description');titles.add(title);descs.add(desc)
  data=[n for t in s.select('script[type="application/ld+json"]') for n in nodes(json.loads(t.string))];types=[n.get('@type') for n in data];counts.update(t for t in types if isinstance(t,str))
