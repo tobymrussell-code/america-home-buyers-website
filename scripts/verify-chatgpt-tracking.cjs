@@ -12,7 +12,7 @@ function harness({ path = '/', gpc = false, fields, brokenPixel = false } = {}) 
   const redirects = [];
   const redirectTimers = [];
   const window = {
-    location: { pathname: path, assign: url => redirects.push(url) },
+    location: { pathname: path, search: '', assign: url => redirects.push(url) },
     crypto: webcrypto,
     addEventListener: (type, callback) => events.set(type, callback),
     setTimeout: (callback, ms) => {
@@ -36,7 +36,8 @@ function harness({ path = '/', gpc = false, fields, brokenPixel = false } = {}) 
     createElement: () => ({}),
     addEventListener: () => {}
   };
-  vm.runInNewContext(source, { window, document, navigator: { globalPrivacyControl: gpc }, TextEncoder, Uint8Array, Set });
+  const sessionStorage = { store: {}, getItem(key) { return this.store[key] ?? null; }, setItem(key, value) { this.store[key] = String(value); } };
+  vm.runInNewContext(source, { window, document, navigator: { globalPrivacyControl: gpc }, location: window.location, sessionStorage, TextEncoder, Uint8Array, Set, URLSearchParams });
   const consent = value => window._hsp[0][1](value);
   const emit = (type, detail) => events.get(type)?.({ detail });
   const success = (conversionId = 'sample-conversion') => emit('hs-form-event:on-submission:success', {

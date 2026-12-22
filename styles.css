@@ -886,6 +886,19 @@ textarea {
   border-left: 7px solid var(--yellow);
   box-shadow: inset 0 0 0 2px var(--line);
   font-size: 18px;
+  color: var(--ink);
+}
+
+/* Dark heroes keep light copy. Content-page paragraph color must not paint
+   that copy dark gray, and short-answer boxes keep dark text on white. */
+.content-page .page-hero p:not(.eyebrow):not(.answer-summary) {
+  color: var(--white);
+}
+
+.page-hero .answer-summary,
+.content-page .page-hero .answer-summary,
+.content-page p.answer-summary {
+  color: var(--ink);
 }
 
 .inline-cta {

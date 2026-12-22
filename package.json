@@ -1,0 +1,12 @@
+{
+  "name": "america-home-buyers-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/lead-validation.test.mjs && node scripts/verify-chatgpt-tracking.cjs",
+    "visual-check": "node tests/visual-check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

@@ -25,6 +25,19 @@ http://localhost:4173/
 - Connect Google Search Console, Bing Webmaster Tools, analytics, and call tracking before paid promotion.
 - Configure HubSpot to redirect successful submissions to `https://americahomebuyersnc.com/thank-you.html` as a backup to the site event listener.
 
+## Visual Check
+
+After installing dependencies, build the site and run the browser check:
+
+```bash
+npm ci
+npx playwright install chromium
+sh build.sh
+npm run visual-check
+```
+
+The check loads every sitemap page from `dist/` at 390px and 1280px. It fails on WCAG AA contrast problems, blank-looking text boxes, broken images, and sideways overflow. Pull requests run this check, and the GitHub Pages workflow will not publish if it fails.
+
 ## Production Build
 
 Run:

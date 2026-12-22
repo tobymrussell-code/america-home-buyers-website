@@ -1,0 +1,43 @@
+name: Visual check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  visual-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Existing unit tests
+        run: npm test
+
+      - name: Build site
+        run: sh build.sh
+
+      - name: SEO audit
+        run: |
+          python3 -m pip install -r tests/requirements-seo.txt
+          python3 tests/seo-audit.py
+
+      - name: Visual check of every sitemap page
+        run: npm run visual-check
