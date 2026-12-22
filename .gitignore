@@ -1,4 +1,5 @@
 dist/
+node_modules/
 UPLOAD-THIS-TO-CLOUDFLARE/
 UPLOAD-THIS-TO-CLOUDFLARE.zip
 .DS_Store
